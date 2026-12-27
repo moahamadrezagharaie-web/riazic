@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ t.title }} — {{ site_name }}{% endblock %}
+{% block desc %}{{ t.desc }}{% endblock %}
+{% block main %}
+<section class="wrap tool-head">
+  <nav class="crumbs" aria-label="مسیر"><a href="{{ url_for('tools') }}">ابزارها</a> <span>‹</span> {{ t.title }}</nav>
+  <div class="tool-title">
+    <span class="sym big" dir="ltr">{{ t.sym }}</span>
+    <div>
+      <h1>{{ t.title }}</h1>
+      <p class="muted">{{ t.desc }}</p>
+      <p class="meta">
+        {% if t.premium %}<em class="badge gold">اشتراک</em>{% else %}<em class="badge">رایگان</em>{% endif %}
+        پایهٔ {{ t.grades|map('grade_name')|join('، ') }}
+      </p>
+    </div>
+    <div class="tool-actions">
+      <button class="btn ghost small" id="favBtn" data-fav-id="{{ t.id }}">★ علاقه‌مندی</button>
+      {% if not locked %}<button class="btn ghost small" id="printBtn">چاپ</button>{% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  {% if locked %}
+    <div class="lock-card">
+      <div class="lock-ic" aria-hidden="true">🔒</div>
+      <h2>این ابزار ویژهٔ مشترکان است</h2>
+      <p>ابزارهای هندسی همراه با رسم تعاملی و توضیح مرحله‌به‌مرحله، با اشتراک ماهانه باز می‌شوند.
+         اشتراک آزمایشی: <b>{{ PLAN.price_toman|money }} تومان</b> برای {{ PLAN.days }} روز.</p>
+      <form method="post" action="{{ url_for('checkout') }}" class="cta-row">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="btn big" type="submit">خرید اشتراک ماهانه</button>
+        <a class="btn big ghost" href="{{ url_for('pricing') }}">مشاهدهٔ همهٔ ابزارهای هندسی</a>
+      </form>
+    </div>
+  {% else %}
+    <div id="tool-root" class="tool-root" data-tool="{{ t.id }}"><noscript>برای استفاده از ابزار، جاوااسکریپت باید فعال باشد.</noscript></div>
+  {% endif %}
+</section>
+
+{% if related %}
+<section class="wrap block">
+  <h2>ابزارهای مرتبط</h2>
+  <div class="cards">
+    {% for r in related %}
+    <a class="tcard" href="{{ url_for('tool', tid=r.id) }}">
+      <span class="sym" dir="ltr">{{ r.sym }}</span><h3>{{ r.title }}</h3>
+      <span class="meta">{% if r.premium %}<em class="badge gold">اشتراک</em>{% else %}<em class="badge">رایگان</em>{% endif %}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if not locked %}
+<script src="{{ url_for('static', filename='js/core.js') }}"></script>
+{% if t.bundle == 'geo' %}
+<script src="{{ url_for('premium_geo') }}"></script>
+{% else %}
+<script src="{{ url_for('static', filename='js/tools_' ~ t.bundle ~ '.js') }}"></script>
+{% endif %}
+<script src="{{ url_for('static', filename='js/tool-page.js') }}"></script>
+{% endif %}
+{% endblock %}

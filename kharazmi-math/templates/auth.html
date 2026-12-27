@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ 'ثبت‌نام' if mode=='register' else 'ورود' }} — {{ site_name }}{% endblock %}
+{% block main %}
+<section class="wrap auth">
+  <div class="auth-card">
+    <h1>{{ 'ساخت حساب' if mode=='register' else 'ورود به حساب' }}</h1>
+    <p class="muted">{{ 'برای استفاده از ابزارها حساب لازم است.' if mode=='register' else 'خوش برگشتید.' }}</p>
+
+    <form method="post" autocomplete="on" novalidate>
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      {% if mode=='login' and next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+      {% if mode=='register' %}
+        <label class="field"><span>نام و نام خانوادگی</span>
+          <input name="name" value="{{ form.get('name','') }}" required maxlength="60" autocomplete="name"></label>
+      {% endif %}
+
+      <label class="field"><span>نام کاربری (انگلیسی)</span>
+        <input name="username" dir="ltr" value="{{ form.get('username','') }}" required maxlength="24"
+               autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+
+      {% if mode=='register' %}
+        <label class="field"><span>موبایل یا ایمیل <small>(اختیاری)</small></span>
+          <input name="contact" dir="ltr" value="{{ form.get('contact','') }}" autocomplete="email"></label>
+        <label class="field"><span>پایهٔ تحصیلی</span>
+          <select name="grade" required>
+            <option value="" disabled {{ 'selected' if not form.get('grade') }}>انتخاب کنید</option>
+            {% for g in range(1, 9) %}<option value="{{ g }}" {{ 'selected' if form.get('grade')==g|string }}>پایهٔ {{ GRADE_NAMES[g] }}</option>{% endfor %}
+            <option value="0" {{ 'selected' if form.get('grade')=='0' }}>معلم / والد / سایر</option>
+          </select></label>
+      {% endif %}
+
+      <label class="field"><span>رمز عبور {% if mode=='register' %}<small>(حداقل ۸ نویسه)</small>{% endif %}</span>
+        <input type="password" name="password" dir="ltr" required minlength="8"
+               autocomplete="{{ 'new-password' if mode=='register' else 'current-password' }}"></label>
+      {% if mode=='register' %}
+        <label class="field"><span>تکرار رمز عبور</span>
+          <input type="password" name="password2" dir="ltr" required minlength="8" autocomplete="new-password"></label>
+      {% endif %}
+
+      <button class="btn big full" type="submit">{{ 'ثبت‌نام' if mode=='register' else 'ورود' }}</button>
+    </form>
+
+    <p class="alt">
+      {% if mode=='register' %}حساب دارید؟ <a href="{{ url_for('login') }}">وارد شوید</a>
+      {% else %}حساب ندارید؟ <a href="{{ url_for('register') }}">ثبت‌نام کنید</a>{% endif %}
+    </p>
+  </div>
+</section>
+{% endblock %}

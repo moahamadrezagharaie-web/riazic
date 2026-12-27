@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}فرمول‌ها و نکته‌ها — {{ site_name }}{% endblock %}
+{% block main %}
+<section class="wrap page-head">
+  <h1>فرمول‌ها و نکته‌های مرور</h1>
+  <p class="muted">خلاصهٔ مهم‌ترین رابطه‌ها برای مرور سریع پیش از آزمون.</p>
+</section>
+<section class="wrap formulas">
+  <article class="panel"><h2>بخش‌پذیری</h2>
+    <ul class="plain">
+      <li>بر ۲: رقم یکان زوج</li>
+      <li>بر ۳ و ۹: مجموع رقم‌ها بر ۳ (یا ۹) بخش‌پذیر</li>
+      <li>بر ۴: دو رقم آخر بر ۴ بخش‌پذیر</li>
+      <li>بر ۵: یکان ۰ یا ۵</li>
+      <li>بر ۱۱: تفاضل مجموع رقم‌های جایگاه فرد و زوج، مضرب ۱۱</li>
+    </ul></article>
+  <article class="panel"><h2>ب.م.م و ک.م.م</h2>
+    <ul class="plain">
+      <li dir="auto">برای دو عدد: <span class="m" dir="ltr">a × b = gcd × lcm</span></li>
+      <li>ب.م.م: حاصل‌ضرب عوامل اول مشترک با کمترین توان</li>
+      <li>ک.م.م: حاصل‌ضرب همهٔ عوامل اول با بیشترین توان</li>
+    </ul></article>
+  <article class="panel"><h2>اتحادها</h2>
+    <ul class="plain m-list" dir="ltr">
+      <li>(a + b)² = a² + 2ab + b²</li>
+      <li>(a − b)² = a² − 2ab + b²</li>
+      <li>a² − b² = (a − b)(a + b)</li>
+      <li>(x + a)(x + b) = x² + (a + b)x + ab</li>
+    </ul></article>
+  <article class="panel"><h2>هندسه</h2>
+    <ul class="plain m-list" dir="ltr">
+      <li>Triangle area = ½ × b × h</li>
+      <li>Trapezoid area = ½ (a + b) × h</li>
+      <li>Circle: C = 2πr , S = πr²</li>
+      <li>Pythagoras: a² + b² = c²</li>
+      <li>Interior sum of n-gon = (n − 2) × 180°</li>
+      <li>Diagonals of n-gon = n(n − 3) / 2</li>
+    </ul></article>
+  <article class="panel"><h2>جبر و الگو</h2>
+    <ul class="plain m-list" dir="ltr">
+      <li>Arithmetic: aₙ = a₁ + (n − 1)d</li>
+      <li>Geometric: aₙ = a₁ · rⁿ⁻¹</li>
+      <li>Sum of first n naturals = n(n + 1) / 2</li>
+      <li>Slope m = (y₂ − y₁) / (x₂ − x₁)</li>
+    </ul></article>
+  <article class="panel"><h2>آمار و احتمال</h2>
+    <ul class="plain">
+      <li>میانگین = مجموع دادهها ÷ تعداد</li>
+      <li>میانه: داده وسط پس از مرتب‌کردن</li>
+      <li>مد: داده‌ای با بیشترین تکرار</li>
+      <li>احتمال = حالت‌های مطلوب ÷ همهٔ حالت‌های ممکن (همشانس)</li>
+    </ul></article>
+</section>
+{% endblock %}

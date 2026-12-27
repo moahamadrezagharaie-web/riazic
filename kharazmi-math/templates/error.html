@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}خطا {{ code }} — {{ site_name }}{% endblock %}
+{% block main %}
+<section class="wrap auth">
+  <div class="auth-card center">
+    <p class="bigcode" dir="ltr">{{ code }}</p>
+    <h1>{{ msg }}</h1>
+    <div class="cta-row center">
+      <a class="btn" href="{{ url_for('index') }}">صفحهٔ اصلی</a>
+      <a class="btn ghost" href="{{ url_for('tools') }}">ابزارها</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

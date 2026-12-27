@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block bodyclass %}home{% endblock %}
+{% block main %}
+
+<section class="hero grid-paper">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="eyebrow">پایهٔ اول تا هشتم · مطابق برنامهٔ درسی ایران</p>
+      <h1>ریاضی را ببینید،<br>نه فقط حفظ کنید.</h1>
+      <p class="lead">
+        {{ tools_count }} ابزار تعاملی که هر مرحلهٔ حل را نشان می‌دهند: از ب.م.م و ک.م.م و مثلث خیام
+        تا معادله، دستگاه و ابزارهای رسم هندسی. مناسب تمرین روزانه و آماده‌شدن برای مسابقه‌های ریاضی.
+      </p>
+      <div class="cta-row">
+        {% if me %}
+          <a class="btn big" href="{{ url_for('tools') }}">رفتن به ابزارها</a>
+        {% else %}
+          <a class="btn big" href="{{ url_for('register') }}">ثبت‌نام رایگان</a>
+          <a class="btn big ghost" href="{{ url_for('login') }}">وارد شده‌ام</a>
+        {% endif %}
+      </div>
+      <ul class="hero-facts">
+        <li><b>۳۰</b> ابزار رایگان</li>
+        <li><b>{{ geo_count }}</b> ابزار هندسی ویژه</li>
+        <li><b>۴</b> تم، ریسپانسیو</li>
+      </ul>
+    </div>
+
+    <figure class="hero-art" aria-label="مثلث خیام">
+      <div class="pascal-mini" dir="ltr">
+        {% for row in pascal_rows %}
+          <div class="pm-row">
+            {% for v in row %}<span class="{{ 'odd' if v % 2 else 'even' }}">{{ v }}</span>{% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+      <figcaption>مثلث خیام — هر عدد، مجموع دو عدد بالای خودش.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>از کدام پایه شروع کنیم؟</h2>
+  <div class="grades">
+    {% for g in range(1, 9) %}
+      <a class="grade-pill" href="{{ url_for('tools', grade=g) }}"><span>پایهٔ</span><b>{{ GRADE_NAMES[g] }}</b></a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap block">
+  <div class="block-head">
+    <h2>چند ابزار پرکاربرد</h2>
+    <a href="{{ url_for('tools') }}">همهٔ {{ tools_count }} ابزار ←</a>
+  </div>
+  <div class="cards">
+    {% for t in featured %}
+      <a class="tcard" href="{{ url_for('tool', tid=t.id) }}">
+        <span class="sym" dir="ltr">{{ t.sym }}</span>
+        <h3>{{ t.title }}</h3>
+        <p>{{ t.desc }}</p>
+        <span class="meta">{% if t.premium %}<em class="badge gold">اشتراک</em>{% else %}<em class="badge">رایگان</em>{% endif %}
+          پایهٔ {{ t.grades|map('grade_name')|join('، ') }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap block how">
+  <h2>چطور کار می‌کند؟</h2>
+  <ol class="how-list">
+    <li><b>ثبت‌نام</b><span>با نام کاربری و رمز؛ کمتر از یک دقیقه.</span></li>
+    <li><b>ابزار را انتخاب کنید</b><span>بر اساس پایه یا موضوع جست‌وجو کنید.</span></li>
+    <li><b>مرحله‌ها را دنبال کنید</b><span>نتیجه همراه با روش حل و شکل نشان داده می‌شود.</span></li>
+    <li><b>تمرین کنید</b><span>آزمون تصادفی هر پایه با زمان‌سنج و رکورد شخصی.</span></li>
+  </ol>
+</section>
+
+<section class="wrap block">
+  <div class="plan-strip">
+    <div>
+      <h2>ابزارهای هندسی با اشتراک</h2>
+      <p>{{ geo_count }} ابزار مجزا برای زاویه، مثلث، دایره، فیثاغورس، تبدیل‌های هندسی و حجم. بقیهٔ ابزارها همیشه رایگان‌اند.</p>
+    </div>
+    <div class="plan-price">
+      <b>{{ PLAN.price_toman|money }}</b> تومان<small>ماهانه · نسخهٔ آزمایشی</small>
+      <a class="btn" href="{{ url_for('pricing') }}">جزئیات اشتراک</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

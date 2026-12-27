@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}تمرین و آزمون — {{ site_name }}{% endblock %}
+{% block main %}
+<section class="wrap page-head">
+  <h1>تمرین و آزمون</h1>
+  <p class="muted">سؤال‌های تصادفی هر پایه. پاسخ را عدد بنویسید (اعشار با نقطه یا ممیز فارسی).</p>
+</section>
+
+<section class="wrap practice" id="practice">
+  <div class="panel" id="setup">
+    <div class="row">
+      <label class="field"><span>پایه</span>
+        <select id="pGrade">{% for g in range(1, 9) %}<option value="{{ g }}" {{ 'selected' if me and me['grade']==g }}>پایهٔ {{ GRADE_NAMES[g] }}</option>{% endfor %}</select>
+      </label>
+      <label class="field"><span>تعداد سؤال</span>
+        <select id="pCount"><option>5</option><option selected>10</option><option>20</option></select>
+      </label>
+      <button class="btn big" id="pStart">شروع آزمون</button>
+    </div>
+    <p class="muted" id="pBest"></p>
+  </div>
+
+  <div class="panel" id="run" hidden>
+    <div class="run-top"><span id="pNo"></span><span id="pTime" dir="ltr"></span></div>
+    <div class="progress"><i id="pBar"></i></div>
+    <p class="question" id="pQ" dir="auto"></p>
+    <form id="pForm" class="row" autocomplete="off">
+      <input id="pAns" inputmode="decimal" dir="ltr" aria-label="پاسخ" autofocus>
+      <button class="btn">ثبت پاسخ</button>
+    </form>
+    <p id="pFeedback" class="feedback" role="status"></p>
+  </div>
+
+  <div class="panel" id="result" hidden>
+    <h2 id="rTitle"></h2>
+    <p id="rSummary"></p>
+    <div id="rList" class="rlist"></div>
+    <button class="btn" id="pAgain">آزمون دوباره</button>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/core.js') }}"></script>
+<script src="{{ url_for('static', filename='js/practice.js') }}"></script>
+{% endblock %}

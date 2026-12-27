@@ -1,0 +1,30 @@
+# Render Blueprint — New + > Blueprint و انتخاب این مخزن.
+services:
+  - type: web
+    name: riazik
+    runtime: python
+    region: frankfurt          # نزدیک‌ترین ناحیه به ایران
+    plan: starter              # دیسک پایدار فقط در پلن‌های پولی هست (توضیح در README)
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 2 --threads 4 -b 0.0.0.0:$PORT --access-logfile - wsgi:app
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY        # Render خودش یک مقدار تصادفی می‌سازد
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DATA_DIR          # دیتابیس SQLite روی دیسک پایدار
+        value: /var/data
+      - key: PAYMENT_GATEWAY   # mock = درگاه آزمایشی؛ بعداً zarinpal
+        value: mock
+      - key: ADMIN_USERNAMES   # نام کاربری خودتان؛ در داشبورد Render پر کنید
+        sync: false
+    disk:
+      name: riazik-data
+      mountPath: /var/data
+      sizeGB: 1

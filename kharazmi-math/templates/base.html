@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{{ site_name }} — جعبه‌ابزار ریاضی پایهٔ اول تا هشتم{% endblock %}</title>
+  <meta name="description" content="{% block desc %}۴۰ ابزار ریاضی تعاملی برای پایهٔ اول تا هشتم طبق برنامهٔ درسی ایران: ب.م.م، ک.م.م، مثلث خیام، کسر، معادله و ابزارهای هندسی.{% endblock %}">
+  <meta name="theme-color" content="#f6f1e7">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/theme-init.js') }}"></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+<a class="skip" href="#main">رفتن به محتوا</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="{{ site_name }}">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><use href="#logo"/></svg>
+      <span>{{ site_name }}</span>
+    </a>
+
+    <button class="burger" id="burger" aria-label="منو" aria-expanded="false" aria-controls="nav"><i></i><i></i><i></i></button>
+
+    <nav id="nav" class="nav" aria-label="منوی اصلی">
+      <a href="{{ url_for('tools') }}" {% if request.endpoint in ('tools','tool') %}aria-current="page"{% endif %}>ابزارها</a>
+      <a href="{{ url_for('practice') }}" {% if request.endpoint=='practice' %}aria-current="page"{% endif %}>تمرین</a>
+      <a href="{{ url_for('formulas') }}" {% if request.endpoint=='formulas' %}aria-current="page"{% endif %}>فرمول‌ها</a>
+      <a href="{{ url_for('pricing') }}" {% if request.endpoint=='pricing' %}aria-current="page"{% endif %}>اشتراک</a>
+      <span class="nav-sep"></span>
+      <div class="prefs">
+        <div class="themes" role="group" aria-label="تم">
+          <button data-set-theme="paper" title="کاغذی" aria-label="تم کاغذی"></button>
+          <button data-set-theme="snow" title="روشن" aria-label="تم روشن"></button>
+          <button data-set-theme="ink" title="شب" aria-label="تم شب"></button>
+          <button data-set-theme="sea" title="دریایی" aria-label="تم دریایی"></button>
+        </div>
+        <button class="chip-btn" id="digitToggle" title="نوع رقم‌ها">۱۲۳</button>
+      </div>
+      {% if me %}
+        <a class="btn small ghost" href="{{ url_for('dashboard') }}">{{ me['name'] }}</a>
+        <form method="post" action="{{ url_for('logout') }}" class="inline">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+          <button class="btn small ghost" type="submit">خروج</button>
+        </form>
+      {% else %}
+        <a class="btn small ghost" href="{{ url_for('login') }}">ورود</a>
+        <a class="btn small" href="{{ url_for('register') }}">ثبت‌نام</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+{% with msgs = get_flashed_messages(with_categories=true) %}
+  {% if msgs %}
+  <div class="wrap flashes" role="status">
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  </div>
+  {% endif %}
+{% endwith %}
+
+<main id="main">{% block main %}{% endblock %}</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div><strong>{{ site_name }}</strong> — ابزارهای ریاضی پایهٔ اول تا هشتم، مطابق برنامهٔ درسی ایران.</div>
+    <div class="muted">فونت: وزیرمتن (OFL)</div>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 32 32">
+    <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="var(--accent)"/>
+    <path d="M8 22 L16 8 L24 22 Z" fill="none" stroke="var(--on-accent)" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M12 17.5 H20" stroke="var(--on-accent)" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

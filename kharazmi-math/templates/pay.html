@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}درگاه پرداخت آزمایشی — {{ site_name }}{% endblock %}
+{% block main %}
+<section class="wrap auth">
+  <div class="auth-card">
+    <p class="badge gold">درگاه آزمایشی — پولی کسر نمی‌شود</p>
+    <h1>پرداخت اشتراک</h1>
+    <dl class="kv">
+      <dt>محصول</dt><dd>{{ PLAN.title }}</dd>
+      <dt>مدت</dt><dd>{{ PLAN.days }} روز</dd>
+      <dt>مبلغ</dt><dd><b>{{ pay['amount']|money }}</b> تومان</dd>
+      <dt>کد پیگیری</dt><dd dir="ltr">{{ pay['ref'] }}</dd>
+    </dl>
+    {% if pay['status'] == 'pending' %}
+    <form method="post" action="{{ url_for('pay_confirm', ref=pay['ref']) }}" class="stack">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button class="btn big full" name="result" value="ok">پرداخت موفق (شبیه‌سازی)</button>
+      <button class="btn big ghost full" name="result" value="cancel">انصراف</button>
+    </form>
+    {% else %}
+      <p>وضعیت این پرداخت: <b>{{ pay['status'] }}</b></p>
+      <a class="btn full" href="{{ url_for('dashboard') }}">بازگشت به حساب</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}ابزارهای ریاضی — {{ site_name }}{% endblock %}
+{% block main %}
+<section class="wrap page-head">
+  <h1>ابزارهای ریاضی</h1>
+  <p class="muted">{{ tools|length }} ابزار؛ {{ tools|selectattr('premium','equalto',False)|list|length }} رایگان و {{ tools|selectattr('premium')|list|length }} هندسی با اشتراک.</p>
+</section>
+
+<section class="wrap filters" id="filters">
+  <label class="search">
+    <span class="sr">جست‌وجو</span>
+    <input type="search" id="q" placeholder="جست‌وجو: مثلاً «کسر»، «ب.م.م»، «زاویه»…" autocomplete="off">
+  </label>
+
+  <div class="chips" role="group" aria-label="پایه">
+    <button class="chip on" data-grade="0">همهٔ پایه‌ها</button>
+    {% for g in range(1, 9) %}<button class="chip" data-grade="{{ g }}">{{ GRADE_NAMES[g] }}</button>{% endfor %}
+  </div>
+
+  <div class="chips" role="group" aria-label="موضوع">
+    <button class="chip on" data-cat="">همهٔ موضوع‌ها</button>
+    {% for key, label in CATEGORIES %}<button class="chip" data-cat="{{ key }}">{{ label }}</button>{% endfor %}
+    <button class="chip" id="favOnly" data-fav="1">★ علاقه‌مندی‌ها</button>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cards" id="cards">
+    {% for t in tools %}
+    <a class="tcard {{ 'is-premium' if t.premium }}" href="{{ url_for('tool', tid=t.id) }}"
+       data-id="{{ t.id }}" data-cat="{{ t.cat }}" data-grades="{{ t.grades|join(',') }}"
+       data-text="{{ t.title }} {{ t.desc }}">
+      <span class="sym" dir="ltr">{{ t.sym }}</span>
+      <button class="fav" data-fav-id="{{ t.id }}" aria-label="علاقه‌مندی" title="علاقه‌مندی">★</button>
+      <h3>{{ t.title }}</h3>
+      <p>{{ t.desc }}</p>
+      <span class="meta">
+        {% if t.premium %}<em class="badge gold">🔒 اشتراک</em>{% else %}<em class="badge">رایگان</em>{% endif %}
+        پایهٔ {{ t.grades|map('grade_name')|join('، ') }}
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="empty" id="empty" hidden>ابزاری با این فیلترها پیدا نشد.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/library.js') }}" defer></script>{% endblock %}

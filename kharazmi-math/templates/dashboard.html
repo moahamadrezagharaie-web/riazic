@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}حساب من — {{ site_name }}{% endblock %}
+{% block main %}
+<section class="wrap page-head">
+  <h1>سلام {{ me['name'] }}</h1>
+  <p class="muted">پایهٔ {{ me['grade']|grade_name if me['grade'] else '—' }} · عضو از {{ me['created_at']|jdate }}</p>
+</section>
+
+<section class="wrap dash">
+  <article class="panel">
+    <h2>اشتراک</h2>
+    {% if sub_ok %}
+      <p class="ok-note">فعال تا <b>{{ until|jdate }}</b></p>
+    {% else %}
+      <p>اشتراک فعال ندارید؛ ابزارهای هندسی قفل‌اند.</p>
+    {% endif %}
+    <form method="post" action="{{ url_for('checkout') }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button class="btn" type="submit">{{ 'تمدید ' if sub_ok else 'خرید ' }}اشتراک — {{ PLAN.price_toman|money }} تومان</button>
+    </form>
+    {% if me['is_admin'] %}<p><a href="{{ url_for('admin') }}">پنل مدیریت ←</a></p>{% endif %}
+  </article>
+
+  <article class="panel">
+    <h2>اخیراً استفاده‌شده</h2>
+    {% if recent %}
+      <ul class="plain">
+        {% for t, r in recent %}
+          <li><a href="{{ url_for('tool', tid=t.id) }}">{{ t.title }}</a> <span class="muted">· {{ r['count'] }} بار</span></li>
+        {% endfor %}
+      </ul>
+    {% else %}<p class="muted">هنوز ابزاری باز نکرده‌اید. <a href="{{ url_for('tools') }}">شروع کنید</a></p>{% endif %}
+  </article>
+
+  <article class="panel wide">
+    <h2>پرداخت‌ها</h2>
+    {% if pays %}
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr><th>تاریخ</th><th>مبلغ (تومان)</th><th>درگاه</th><th>وضعیت</th><th>پیگیری</th></tr></thead>
+      <tbody>
+      {% for p in pays %}
+        <tr><td>{{ p['created_at']|jdate(True) }}</td><td>{{ p['amount']|money }}</td><td>{{ p['gateway'] }}</td>
+            <td>{{ {'paid':'موفق','pending':'در انتظار','cancelled':'لغو شد','failed':'ناموفق'}.get(p['status'], p['status']) }}</td>
+            <td dir="ltr">{{ p['ref'] }}</td></tr>
+      {% endfor %}
+      </tbody></table></div>
+    {% else %}<p class="muted">پرداختی ثبت نشده است.</p>{% endif %}
+  </article>
+</section>
+{% endblock %}

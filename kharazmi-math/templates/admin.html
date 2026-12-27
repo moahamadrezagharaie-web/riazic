@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}مدیریت — {{ site_name }}{% endblock %}
+{% block main %}
+<section class="wrap page-head"><h1>پنل مدیریت</h1></section>
+<section class="wrap dash">
+  <article class="panel"><h2>آمار</h2>
+    <dl class="kv">
+      <dt>کاربران</dt><dd>{{ stats.users }}</dd>
+      <dt>مشترکان فعال</dt><dd>{{ stats.subs }}</dd>
+      <dt>درآمد ثبت‌شده (تومان)</dt><dd>{{ stats.revenue|money }}</dd>
+    </dl>
+  </article>
+  <article class="panel"><h2>افزودن روز اشتراک</h2>
+    <form method="post" action="{{ url_for('admin_grant') }}" class="stack">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <label class="field"><span>نام کاربری</span><input name="username" dir="ltr" required></label>
+      <label class="field"><span>تعداد روز</span><input name="days" type="number" min="1" max="365" value="30" required></label>
+      <button class="btn">افزودن</button>
+    </form>
+  </article>
+  <article class="panel wide"><h2>کاربران اخیر</h2>
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr><th>نام</th><th>نام کاربری</th><th>پایه</th><th>اشتراک تا</th><th>عضویت</th></tr></thead>
+      <tbody>{% for u in users %}
+        <tr><td>{{ u['name'] }}</td><td dir="ltr">{{ u['username'] }}</td><td>{{ u['grade']|grade_name if u['grade'] else '—' }}</td>
+            <td>{{ u['sub_until']|jdate }}</td><td>{{ u['created_at']|jdate }}</td></tr>
+      {% endfor %}</tbody></table></div>
+  </article>
+  <article class="panel wide"><h2>پرداخت‌های اخیر</h2>
+    <div class="table-wrap"><table class="tbl">
+      <thead><tr><th>کاربر</th><th>مبلغ</th><th>درگاه</th><th>وضعیت</th><th>تاریخ</th></tr></thead>
+      <tbody>{% for p in pays %}
+        <tr><td dir="ltr">{{ p['username'] }}</td><td>{{ p['amount']|money }}</td><td>{{ p['gateway'] }}</td>
+            <td>{{ p['status'] }}</td><td>{{ p['created_at']|jdate(True) }}</td></tr>
+      {% endfor %}</tbody></table></div>
+  </article>
+</section>
+{% endblock %}
